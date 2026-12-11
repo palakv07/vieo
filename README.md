@@ -80,7 +80,6 @@ git clone https://github.com/palakv07/vieo.git
 cd vieo
 npm install
 copy .env.example .env
-notepad .env
 node vieo.mjs doctor
 node vieo.mjs models
 node vieo.mjs doctor --live
@@ -164,6 +163,3 @@ Tests use mocked HTTP and placeholder keys only.
 * Fact checking is retrieval-assisted, not infallible: it relies on pages DuckDuckGo/Wikipedia return. Treat it as a screen, not proof. Edited spoken text after approval is flagged as not re-checked.
 * YouTube research via API costs quota (each search ≈ 100 units of the daily 10,000); keep `research.searches` short.
 
-## Security
-
-`.env`, `data/` (tokens, runs, videos) and credentials are git-ignored. The dashboard binds to `127.0.0.1`, checks the Host header, and protects its one write action with a per-start token. Telegram updates from other chats are ignored. Fetching local/private network addresses is refused. API keys travel in headers, not URLs, and are redacted from logs.
