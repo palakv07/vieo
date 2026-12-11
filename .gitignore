@@ -1,0 +1,39 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+client_secret*.json
+**/secrets/
+youtube-token*.json
+token*.json
+
+# Local user data, generated media, logs
+data/
+output/
+tmp/
+temp/
+logs/
+*.log
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.cache/
+playwright-report/
+test-results/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

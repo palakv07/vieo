@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>vieo dashboard</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#111827;--mut:#6b7280;--card:#f3f4f6;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--run:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#e5e7eb;--mut:#94a3b8;--card:#1e293b}}
+body{margin:0;padding:20px;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}h1{font-size:20px}h2{font-size:15px;margin:18px 0 8px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px}.node{background:var(--card);border-radius:8px;padding:8px 12px;border-left:4px solid var(--mut)}
+.done{border-color:var(--ok)}.failed,.needs_review{border-color:var(--bad)}.running{border-color:var(--run)}.waiting{border-color:var(--warn)}
+.card{background:var(--card);border-radius:8px;padding:12px;margin-bottom:10px}.mut{color:var(--mut)}img,video{max-width:240px;border-radius:8px;margin-right:8px}
+button{padding:6px 12px;border-radius:6px;border:0;background:var(--run);color:#fff;cursor:pointer}pre{white-space:pre-wrap;margin:0}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--bg);margin-right:4px}
+</style></head><body>
+<h1>vieo <span id="dry" class="badge" hidden>dry-run</span></h1><div id="root" class="mut">Loading…</div>
+<script>
+const TOKEN="__TOKEN__";
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){
+  const s=await (await fetch('/api/state')).json(); const L=s.latest; document.getElementById('dry').hidden=!s.dryRun;
+  let h='';
+  if(!L){document.getElementById('root').innerHTML='No runs yet. Run <code>node vieo.mjs run</code>.';return}
+  const run=s.runs[0];
+  h+=`<h2>Latest run ${esc(run.id)} (${esc(run.episode)}): ${esc(run.status)}</h2><div class="pipe">`+s.steps.map(n=>{const st=run.steps[n]||{status:'pending'};return `<div class="node ${esc(st.status)}" title="${esc(st.summary||st.error||'')}"><b>${esc(n)}</b><br><span class="mut">${esc(st.status)}</span></div>`}).join('')+'</div>';
+  const base=`/files/${esc(L.episode)}/`;
+  h+=`<h2>${esc(L.caption?.title||L.topic||'')}</h2><div class="card"><video controls src="${base}video.mp4" onerror="this.remove()"></video><img src="${base}contact-sheet.jpg" onerror="this.remove()"><img src="${base}cover.jpg" onerror="this.remove()"></div>`;
+  if(L.script)h+=`<div class="card"><b>Script</b><pre>${esc(L.script.map((t,i)=>i+': '+t).join('\n'))}</pre></div>`;
+  if(L.factcheck)h+=`<div class="card"><b>Fact check:</b> ${esc(L.factcheck.status)} <span class="mut">${esc(JSON.stringify(L.factcheck.counts))}</span>`+(L.factcheck.results||[]).map(r=>`<div>• [${esc(r.verdict)}] ${esc(r.claim)} ${(r.evidence||[]).map(e=>`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">source</a>`).join(' ')}</div>`).join('')+'</div>';
+  if(L.frameCheck)h+=`<div class="card"><b>Frame check:</b> ${esc(L.frameCheck.status)} ${esc(L.frameCheck.reason||'')}</div>`;
+  if(L.approval)h+=`<div class="card"><b>Approval:</b> ${esc(L.approval.status)} (${esc(L.approval.channel||L.approval.by||'')}) `+(L.approval.status==='pending'?`<button onclick="approve('${esc(L.episode)}')">Approve ${esc(L.episode)}</button>`:'')+'</div>';
+  if(L.publish)h+=`<div class="card"><b>Publish:</b> ${esc(L.publish.status)} ${L.publish.url?`<a href="${esc(L.publish.url)}" target="_blank" rel="noopener noreferrer">${esc(L.publish.url)}</a>`:''} ${esc(L.publish.note||'')}</div>`;
+  h+=`<div class="card"><b>AI usage this session</b><pre>${esc(JSON.stringify(s.usage,null,1))}</pre></div>`;
+  h+=`<div class="card"><b>AI calls (latest run)</b><pre>${esc(L.log.map(l=>`${l.step} -> ${l.provider}/${l.model} ${l.tokens??''}`).join('\n'))}</pre></div>`;
+  document.getElementById('root').innerHTML=h;
+}
+async function approve(ep){await fetch('/api/approve/'+ep,{method:'POST',headers:{'x-vieo-token':TOKEN}});load()}
+load();setInterval(load,5000);
+</script></body></html>

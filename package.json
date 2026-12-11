@@ -1,0 +1,28 @@
+{
+  "name": "vieo",
+  "version": "0.1.0",
+  "description": "Autonomous short-form video pipeline: research, script, fact-check, render, approve, publish. Powered by Google Gemini with free OpenRouter models as fallback.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "vieo": "./vieo.mjs" },
+  "scripts": {
+    "start": "node vieo.mjs",
+    "run-pipeline": "node vieo.mjs run",
+    "plan": "node vieo.mjs plan",
+    "tick": "node vieo.mjs tick",
+    "status": "node vieo.mjs status",
+    "dashboard": "node vieo.mjs dashboard",
+    "doctor": "node vieo.mjs doctor",
+    "check": "node scripts/syntax-check.mjs",
+    "test": "node --test",
+    "audit:deps": "node scripts/audit-runtime-deps.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

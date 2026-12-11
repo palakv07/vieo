@@ -1,0 +1,22 @@
+{
+  "channel": {
+    "name": "My Channel",
+    "niche": "surprising science and nature facts",
+    "audience": "curious people who watch short videos",
+    "voice": "friendly, plain language, no hype words"
+  },
+  "research": {
+    "mode": "auto",
+    "multiplier": 3,
+    "searches": ["amazing animal facts shorts", "science facts shorts"],
+    "channels": [],
+    "showBrowser": false
+  },
+  "script": {
+    "guide": "Open with the hook in the first sentence. One idea per line. Use concrete, checkable facts. The last line should lead back into the first line so the video loops."
+  },
+  "styles": ["clean-dark", "neon", "chapters"],
+  "video": { "tts": "auto", "voice": "", "musicFile": "", "fontFile": "" },
+  "publish": { "postTime": "18:00", "utcOffset": "+00:00", "privacy": "scheduled" },
+  "reply": { "autoPost": false, "keyword": "", "guideLink": "" }
+}
