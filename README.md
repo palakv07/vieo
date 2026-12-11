@@ -1,4 +1,4 @@
-# vieo
+# Vieo
 
 An autonomous short-video pipeline. It finds topics that already work in your niche, writes a looping script grounded in real web sources, **fact-checks it against fetched pages**, renders a vertical video, checks the frames, asks you to approve on Telegram (or locally), schedules the YouTube upload, drafts comment replies, and learns from the results.
 
